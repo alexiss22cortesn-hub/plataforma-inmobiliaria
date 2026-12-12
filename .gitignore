@@ -1,0 +1,27 @@
+# dependencias y builds
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# entorno y secretos
+.env
+.env*.local
+.vercel/
+
+# supabase local
+supabase/.branches/
+supabase/.temp/
+
+# pruebas
+test-results/
+playwright-report/
+
+# sistema y editor
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json
