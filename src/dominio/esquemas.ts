@@ -1,6 +1,7 @@
 // Esquemas Zod compartidos por formularios y Server Actions (CA-11.1, CA-06.1, CA-16.1).
 // Los valores vienen de FormData: "" significa vacío y los números llegan como texto.
 import { z } from "zod";
+import { idYouTube } from "./video";
 
 const vacioAIndefinido = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 const opcional = <T extends z.ZodType>(s: T) => z.preprocess(vacioAIndefinido, s.optional());
@@ -30,7 +31,7 @@ export const esquemaPropiedad = z.object({
   meses_garantia: opcional(entero()),
   comuna_id: entero(1),
   sector_id: opcional(entero(1)),
-  video_url: opcional(z.url()),
+  video_url: opcional(z.string().refine((u) => idYouTube(u) !== null, "Pega un link de YouTube")),
 });
 
 /** Datos privados (ADR-005): nunca se publican. */

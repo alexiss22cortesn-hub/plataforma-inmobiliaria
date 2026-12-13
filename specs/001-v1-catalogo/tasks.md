@@ -51,12 +51,12 @@ Leyenda de estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [ ] | T-040 | SubidorFotos: compresión WebP 2000 px + miniatura 600 px, 3 en paralelo, avance y reintento | CA-12.1, CA-12.8 | E2E con foto de 8 MB; peso final < 400 KB |
-| [ ] | T-041 | Ambientes: crear estándar, renombrar, ordenar, asignar y ordenar fotos, elegir portada | CA-12.2, CA-12.3 | E2E |
-| [ ] | T-042 | Plano: subir imagen y ubicar ambientes con un toque | CA-12.4 | E2E: posiciones guardadas en % |
-| [ ] | T-043 [P] | Video: campo de link de YouTube con validación | CA-12.5, A-05 | Vitest de validación de URL |
-| [ ] | T-044 | Vista previa del recorrido desde el panel | CA-12.7 | Manual en móvil |
-| [ ] | T-045 | Panorámica 360 por ambiente con Pannellum (carga diferida) | CA-12.6, CA-04.6 | Manual con una panorámica de prueba |
+| [x] | T-040 | SubidorFotos: compresión WebP 2000 px + miniatura 600 px, 3 en paralelo, avance y reintento | CA-12.1, CA-12.8 | E2E con foto de 8 MB; peso final < 400 KB |
+| [x] | T-041 | Ambientes: crear estándar, renombrar, ordenar, asignar y ordenar fotos, elegir portada | CA-12.2, CA-12.3 | E2E |
+| [x] | T-042 | Plano: subir imagen y ubicar ambientes con un toque | CA-12.4 | E2E: posiciones guardadas en % |
+| [x] | T-043 [P] | Video: campo de link de YouTube con validación | CA-12.5, A-05 | Vitest de validación de URL |
+| [~] | T-044 | Vista previa del recorrido desde el panel | CA-12.7 | Manual en móvil |
+| [~] | T-045 | Panorámica 360 por ambiente con Pannellum (carga diferida) | CA-12.6, CA-04.6 | Manual con una panorámica de prueba |
 
 ## Fase 5 · Sitio público
 

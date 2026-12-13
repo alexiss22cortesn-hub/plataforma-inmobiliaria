@@ -191,6 +191,12 @@ Sin librería de componentes pesada; el panel usa componentes propios con Tailwi
 - Next 16 mantiene montadas (ocultas) las páginas visitadas (Activity): las pruebas E2E usan selectores exactos.
 - El mapa del panel usa `leaflet` directo, sin `react-leaflet` (una dependencia menos).
 - Las pruebas E2E corren con un solo worker porque comparten la base local.
+- Fotos (fase 4): WebP con respaldo JPEG (Safari no codifica WebP en canvas); compresión sin Web Worker, porque la librería
+  lo descargaría de un CDN. Panorámicas a 4096 px (límite de textura WebGL), sin miniatura; una por ambiente.
+- El plano se guarda solo en `propiedades.plano_path` (el tipo de medio `plano` queda sin uso).
+- Ordenar ambientes y fotos es con botones ↑ ↓ (accesibles con teclado y fáciles en el celular) en vez de arrastrar.
+- La primera foto subida queda de portada si no hay otra.
+- El visor del recorrido usa `<dialog>` y desplazamiento con `scroll-snap` (deslizar nativo, sin librería).
 - Supabase local usa los puertos 56320–56329 para no chocar con otros proyectos en el mismo equipo.
 
 ## 11. Riesgos técnicos

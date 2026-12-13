@@ -1,14 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-
-const CLAVE = "clave-dev-123";
-
-async function ingresar(page: Page, correo: string) {
-  await page.goto("/admin/login");
-  await page.getByLabel("Correo").fill(correo);
-  await page.getByLabel("Contraseña").fill(CLAVE);
-  await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page).toHaveURL(/\/admin\/propiedades$/);
-}
+import { expect, test } from "@playwright/test";
+import { ingresar } from "./ayudantes";
 
 test("T-030: sin sesión el panel redirige al login", async ({ page }) => {
   await page.goto("/admin/propiedades");

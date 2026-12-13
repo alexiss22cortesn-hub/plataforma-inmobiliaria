@@ -49,6 +49,6 @@ Reglas:
 
 | Funcionalidad | Fase | Estado |
 |---------------|------|--------|
-| 001 v1 catálogo y panel | 5 Implementar | Fases 1 a 3 hechas (T-035 se verifica con el sitio público); próxima: fase 4, fotos y recorrido |
+| 001 v1 catálogo y panel | 5 Implementar | Fases 1 a 4 hechas (T-035 se verifica con el sitio público; T-044 y T-045 esperan revisión manual); próxima: fase 5, sitio público |
 | 002 v1.5 disponibilidad | — | Solo descrita en `vision.md` |
 | 003 v2 portal | — | Solo descrita en `vision.md` |
