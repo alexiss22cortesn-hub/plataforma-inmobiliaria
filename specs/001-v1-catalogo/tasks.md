@@ -24,7 +24,7 @@ Leyenda de estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 | [x] | T-009 | Suite pgTAP completa (pruebas 1 a 8 de `data-model.md`) | Constitución IV, IX | `supabase test db` en verde |
 | [x] | T-010 | Clientes Supabase (`lib/supabase`: server, browser, middleware) y tipos generados de la base | — | `supabase gen types` sin diferencias |
 | [x] | T-011 | Proxy (`src/proxy.ts`, antes "middleware" en Next < 16) de resolución de inmobiliaria por dominio con respaldo `INMOBILIARIA_POR_DEFECTO` | ADR-002 | Vitest: host conocido, desconocido y local |
-| [~] | T-012 | CI (GitHub Actions): lint, typecheck, Vitest, pgTAP | Constitución IX | Pipeline en verde en un PR |
+| [x] | T-012 | CI (GitHub Actions): lint, typecheck, Vitest, pgTAP | Constitución IX | Pipeline en verde en un PR |
 
 ## Fase 2 · Lógica de dominio (pura y probada)
 
