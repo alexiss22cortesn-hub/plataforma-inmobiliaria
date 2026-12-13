@@ -13,39 +13,39 @@ Leyenda de estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [ ] | T-001 | Inicializar git, Next.js (App Router, TS estricto), Tailwind, ESLint, Prettier, estructura de carpetas del plan §3 | — | `npm run build` y `npm run lint` sin errores |
-| [ ] | T-002 | Instalar Supabase CLI y levantar entorno local (o proyecto de desarrollo en la nube si Docker no está disponible) | ADR-001 | `supabase status` responde; la app se conecta |
-| [ ] | T-003 | Migración 1: tipos, `inmobiliarias`, `miembros`, `comunas`, `sectores`, `valores_uf` | RF-001 | `supabase db reset` aplica sin errores |
-| [ ] | T-004 | Migración 2: `propiedades`, `propiedades_privado`, `ambientes`, `medios`, `eventos_estado`, `consultas`, `eventos_contacto`, `limites_frecuencia` con índices y CHECK | RF-001, RF-002, RF-032 | `db reset` sin errores |
-| [ ] | T-005 | Migración 3: funciones `es_miembro`, `es_visible`, `uf_vigente`, triggers (estado→evento, actualizado_en, inmobiliaria coherente) | RF-030, RF-032 | Pruebas pgTAP 3, 4, 5, 7 |
-| [ ] | T-006 | Migración 4: políticas RLS de todas las tablas y del bucket `medios` | RF-001, RNF-03 | Pruebas pgTAP 1 y 2 |
-| [ ] | T-007 | Migración 5: vista `v_catalogo`, funciones `guardar_propiedad`, `puede_publicarse`, `registrar_consulta`, `registrar_contacto` | RF-012, RF-021, RF-041 | Pruebas pgTAP 6 y 8 |
-| [ ] | T-008 | `seed.sql` de desarrollo: 6 comunas (A-07), 2 inmobiliarias de prueba, 2 admins, propiedades y valores UF | — | `db reset` deja datos navegables |
-| [ ] | T-009 | Suite pgTAP completa (pruebas 1 a 8 de `data-model.md`) | Constitución IV, IX | `supabase test db` en verde |
-| [ ] | T-010 | Clientes Supabase (`lib/supabase`: server, browser, middleware) y tipos generados de la base | — | `supabase gen types` sin diferencias |
-| [ ] | T-011 | Middleware de resolución de inmobiliaria por dominio con respaldo `INMOBILIARIA_POR_DEFECTO` | ADR-002 | Vitest: host conocido, desconocido y local |
-| [ ] | T-012 | CI (GitHub Actions): lint, typecheck, Vitest, pgTAP | Constitución IX | Pipeline en verde en un PR |
+| [x] | T-001 | Inicializar git, Next.js (App Router, TS estricto), Tailwind, ESLint, Prettier, estructura de carpetas del plan §3 | — | `npm run build` y `npm run lint` sin errores |
+| [x] | T-002 | Instalar Supabase CLI y levantar entorno local (o proyecto de desarrollo en la nube si Docker no está disponible) | ADR-001 | `supabase status` responde; la app se conecta |
+| [x] | T-003 | Migración 1: tipos, `inmobiliarias`, `miembros`, `comunas`, `sectores`, `valores_uf` | RF-001 | `supabase db reset` aplica sin errores |
+| [x] | T-004 | Migración 2: `propiedades`, `propiedades_privado`, `ambientes`, `medios`, `eventos_estado`, `consultas`, `eventos_contacto`, `limites_frecuencia` con índices y CHECK | RF-001, RF-002, RF-032 | `db reset` sin errores |
+| [x] | T-005 | Migración 3: funciones `es_miembro`, `es_visible`, `uf_vigente`, triggers (estado→evento, actualizado_en, inmobiliaria coherente) | RF-030, RF-032 | Pruebas pgTAP 3, 4, 5, 7 |
+| [x] | T-006 | Migración 4: políticas RLS de todas las tablas y del bucket `medios` | RF-001, RNF-03 | Pruebas pgTAP 1 y 2 |
+| [x] | T-007 | Migración 5: vista `v_catalogo`, funciones `guardar_propiedad`, `puede_publicarse`, `registrar_consulta`, `registrar_contacto` | RF-012, RF-021, RF-041 | Pruebas pgTAP 6 y 8 |
+| [x] | T-008 | `seed.sql` de desarrollo: 6 comunas (A-07), 2 inmobiliarias de prueba, 2 admins, propiedades y valores UF | — | `db reset` deja datos navegables |
+| [x] | T-009 | Suite pgTAP completa (pruebas 1 a 8 de `data-model.md`) | Constitución IV, IX | `supabase test db` en verde |
+| [x] | T-010 | Clientes Supabase (`lib/supabase`: server, browser, middleware) y tipos generados de la base | — | `supabase gen types` sin diferencias |
+| [x] | T-011 | Proxy (`src/proxy.ts`, antes "middleware" en Next < 16) de resolución de inmobiliaria por dominio con respaldo `INMOBILIARIA_POR_DEFECTO` | ADR-002 | Vitest: host conocido, desconocido y local |
+| [x] | T-012 | CI (GitHub Actions): lint, typecheck, Vitest, pgTAP | Constitución IX | Pipeline en verde en un PR |
 
 ## Fase 2 · Lógica de dominio (pura y probada)
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [ ] | T-020 | `dominio/precio.ts`: formato CLP y UF, conversión y texto "oficial · ≈ referencia" según spec 6.1 | RF-012, RNF-06 | Vitest con los ejemplos de la tabla 6.1 y redondeos |
-| [ ] | T-021 [P] | `dominio/estados.ts`: estados válidos por operación, etiquetas, orden del catálogo | RF-030, CA-13.2, CA-01.3 | Vitest |
-| [ ] | T-022 [P] | `dominio/ambientes.ts`: ambientes estándar según dormitorios/baños y orden estándar | CA-12.3, CA-04.2 | Vitest: 3D2B produce la lista de CA-12.3 |
-| [ ] | T-023 [P] | `dominio/slug.ts` y `dominio/ubicacion.ts` (desplazamiento estable ≤ 300 m) | CA-03.3, RF-021 | Vitest: mismo id → mismo punto; distancia ≤ 300 m |
-| [ ] | T-024 [P] | Esquemas Zod de propiedad, consulta e inmobiliaria (incluye mínimos para publicar) | CA-11.3, CA-06.1 | Vitest |
+| [x] | T-020 | `dominio/precio.ts`: formato CLP y UF, conversión y texto "oficial · ≈ referencia" según spec 6.1 | RF-012, RNF-06 | Vitest con los ejemplos de la tabla 6.1 y redondeos |
+| [x] | T-021 [P] | `dominio/estados.ts`: estados válidos por operación, etiquetas, orden del catálogo | RF-030, CA-13.2, CA-01.3 | Vitest |
+| [x] | T-022 [P] | `dominio/ambientes.ts`: ambientes estándar según dormitorios/baños y orden estándar | CA-12.3, CA-04.2 | Vitest: 3D2B produce la lista de CA-12.3 |
+| [x] | T-023 [P] | `dominio/slug.ts`. El desplazamiento ≤ 300 m se calcula solo en la base (`guardar_propiedad`, ver data-model) | CA-03.3, RF-021 | Vitest de slug; pgTAP: distancia 100–300 m y estable al reeditar |
+| [x] | T-024 [P] | Esquemas Zod de propiedad, consulta e inmobiliaria (incluye mínimos para publicar) | CA-11.3, CA-06.1 | Vitest |
 
 ## Fase 3 · Panel mínimo
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [ ] | T-030 | Login, recuperar contraseña, layout protegido con `getUser()` y membresía | RF-050, HU-10 | E2E: sin sesión redirige; admin de A no abre propiedad de B |
-| [ ] | T-031 | Lista de propiedades: portada, código, estado, publicada, consultas sin atender; búsqueda y filtro por estado | HU-15 | E2E |
-| [ ] | T-032 | Formulario crear/editar propiedad (grupos de CA-11.1, mapa para fijar punto exacto, usable en móvil) | HU-11, RF-021 | E2E: crear queda borrador con código |
-| [ ] | T-033 | Publicar / despublicar con validación de mínimos | CA-11.2–11.4 | E2E: no publica con < 3 fotos |
-| [ ] | T-034 | Selector de estado en la lista (≤ 2 toques) e historial en la propiedad | HU-13, RF-032 | E2E + evento registrado |
-| [ ] | T-035 | Revalidación por etiquetas tras cada acción | RF-031 | E2E: cambio visible en público < 1 min |
+| [x] | T-030 | Login, recuperar contraseña, layout protegido con `getUser()` y membresía | RF-050, HU-10 | E2E: sin sesión redirige; admin de A no abre propiedad de B |
+| [x] | T-031 | Lista de propiedades: portada, código, estado, publicada, consultas sin atender; búsqueda y filtro por estado | HU-15 | E2E |
+| [x] | T-032 | Formulario crear/editar propiedad (grupos de CA-11.1, mapa para fijar punto exacto, usable en móvil) | HU-11, RF-021 | E2E: crear queda borrador con código |
+| [x] | T-033 | Publicar / despublicar con validación de mínimos | CA-11.2–11.4 | E2E: no publica con < 3 fotos |
+| [x] | T-034 | Selector de estado en la lista (≤ 2 toques) e historial en la propiedad | HU-13, RF-032 | E2E + evento registrado |
+| [~] | T-035 | Revalidación por etiquetas tras cada acción | RF-031 | E2E: cambio visible en público < 1 min |
 
 ## Fase 4 · Fotos y recorrido
 

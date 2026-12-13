@@ -222,7 +222,7 @@ en pesos, ventas en UF). El sistema muestra **siempre las dos**:
 - La moneda ingresada es la oficial y va destacada; la otra es referencia y lleva "≈".
 - La conversión usa el valor UF del día. La ficha indica "Valor UF al dd-mm-aaaa: $ 39.500,12".
 - Si no se pudo obtener el valor del día, se usa el último conocido y se indica su fecha.
-- Pesos se redondean a miles en la referencia; UF a un decimal (dos si es menor a 100).
+- Pesos se redondean a miles en la referencia; UF a un decimal (dos si es menor a 10).
 
 ## 7. Requisitos no funcionales
 | ID | Requisito |
@@ -269,3 +269,4 @@ se pueden revisar sin bloquear el avance.
 |-------|--------|
 | 2026-12-12 | Borrador inicial a partir del documento de producto |
 | 2026-12-12 | Aclaraciones resueltas: sin piloto (se agrega HU-17 demo), arriendo y venta, Curicó y alrededores, precio en UF y pesos (6.1, RF-012) |
+| 2026-12-12 | 6.1: la regla decía "dos decimales si es menor a 100", lo que contradecía el ejemplo "≈ UF 11,4". Se corrige a "menor a 10" para que coincida con el ejemplo (confirmado por el usuario el 2026-12-13) |

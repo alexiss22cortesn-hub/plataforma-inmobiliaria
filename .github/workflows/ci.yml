@@ -1,0 +1,38 @@
+# T-012 · CI: lint, typecheck, Vitest y pgTAP (constitución IX)
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  base-de-datos-y-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector
+      - run: npx supabase test db
+      - name: Tipos generados al día
+        run: npm run db:tipos && git diff --exit-code src/lib/supabase/tipos.ts
+      - name: E2E (Playwright)
+        run: |
+          npx supabase status -o env | grep -E '^(API_URL|ANON_KEY)=' > .supabase.env
+          . ./.supabase.env
+          printf 'NEXT_PUBLIC_SUPABASE_URL=%s\nNEXT_PUBLIC_SUPABASE_ANON_KEY=%s\nINMOBILIARIA_POR_DEFECTO=inmobiliaria-a\n' "$API_URL" "$ANON_KEY" > .env.local
+          npx playwright install --with-deps chromium
+          npm run build
+          npx playwright test

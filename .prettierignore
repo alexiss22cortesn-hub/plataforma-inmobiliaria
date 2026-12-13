@@ -1,0 +1,4 @@
+specs/
+supabase/
+src/lib/supabase/tipos.ts
+package-lock.json

@@ -1,6 +1,6 @@
 # Modelo de datos 001 · v1
 
-- Estado: **Borrador**. Este SQL es la especificación; las migraciones en `supabase/migrations` lo implementan.
+- Estado: **Implementado** en `supabase/migrations` (T-003 a T-007). Ante diferencias manda la migración; los cambios se anotan en *Cambios al implementar*.
 - Reglas: constitución II, IV, V · ADR-002, ADR-004, ADR-005.
 
 ## Diagrama
@@ -276,6 +276,21 @@ Con ~200 propiedades por inmobiliaria, filtrar sobre la columna calculada es suf
 
 **Storage** bucket `medios` (público para lectura):
 INSERT/UPDATE/DELETE si `es_miembro(((storage.foldername(name))[1])::uuid)`.
+
+## Cambios al implementar (2026-12-12)
+- **Desplazamiento aleatorio guardado** (ADR-005): `propiedades_privado` agrega `desp_angulo` y `desp_metros` (100–280 m),
+  generados al crear. Derivarlo del `id` (público) habría permitido revertir el desplazamiento y obtener el punto exacto.
+  Por lo mismo, el cálculo vive solo en la base (`punto_aproximado`, usado por `guardar_propiedad`); no hay `dominio/ubicacion.ts`.
+- **Comunas en la migración 1**, no en `seed.sql`: son datos de referencia que también necesita producción. Id = código CUT.
+- **Publicar**: no hay función `publicar()`. Un trigger (`trg_validar_publicacion`) impide `publicada = true` si
+  `faltantes_para_publicar(id)` no está vacío; `puede_publicarse(id)` la envuelve. Así la regla se cumple por cualquier vía.
+- `registrar_contacto` recibe también `ip_hash` (límite 30/hora). Errores: `P0404` propiedad no visible, `P0429` límite.
+- Extras de integridad: el sector debe ser de la comuna (FK compuesta); la portada debe ser un medio de la misma propiedad;
+  un medio solo puede ir en un ambiente de su propiedad; no se puede cambiar `inmobiliaria_id` de una propiedad.
+- Permisos por columna: el admin solo edita las columnas de HU-16 en `inmobiliarias` y las de atención en `consultas`.
+- `guardar_propiedad` devuelve `table (id, codigo)` y rechaza editar propiedades de otra inmobiliaria aunque sean públicas (legibles por RLS).
+- `historial_estado(propiedad_id)` (migración 6): historial con el correo de quien hizo el cambio (CA-13.3), solo para miembros.
+- `v_catalogo` usa `left join` con el valor UF (si aún no hay ninguno, el catálogo no queda vacío) y agrega `orden_estado` (CA-01.3).
 
 ## Pruebas obligatorias (pgTAP)
 1. Con dos inmobiliarias A y B: un admin de A no lee, inserta, actualiza ni borra nada de B en ninguna tabla ni en storage.
