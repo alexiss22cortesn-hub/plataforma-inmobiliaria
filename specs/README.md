@@ -14,6 +14,7 @@ specs/
 ├── constitution.md          ← principios que ninguna especificación puede romper
 ├── 00-producto/
 │   ├── vision.md            ← contexto, dimensiones, roles, hoja de ruta, glosario
+│   ├── operacion.md         ← entornos, variables, secretos, credenciales, privacidad, checklist de producción
 │   └── decisiones/          ← ADR: una decisión de arquitectura por archivo
 ├── 001-v1-catalogo/         ← v1: catálogo público, ficha, recorrido y panel
 │   ├── spec.md              ← QUÉ y POR QUÉ (sin tecnología)
