@@ -182,7 +182,18 @@ Sin librería de componentes pesada; el panel usa componentes propios con Tailwi
 7. **Demo**: datos de ejemplo, fotos, script de restauración, despliegue en subdominio (M0).
 8. **Piloto** (cuando exista la inmobiliaria): alta, carga de propiedades reales y medición de M1–M4.
 
-## 10. Riesgos técnicos
+## 10. Ajustes por Next.js 16 (2026-12-12)
+- `middleware.ts` se llama ahora `src/proxy.ts` (misma función). Corre en Node.js.
+- Con `cacheComponents` activado, la caché etiquetada se hace con `"use cache"` + `cacheTag()` en vez de `unstable_cache`;
+  la invalidación sigue siendo `revalidateTag`/`updateTag` (RF-031).
+- Con `cacheComponents`, el panel lee la sesión detrás de `<Suspense>` y el cliente Supabase del servidor llama `await io()`.
+  Por el streaming, `notFound()` del panel responde 200 con la página 404 (sin datos); en las páginas públicas (fase 5) el 404 debe resolverse antes de transmitir.
+- Next 16 mantiene montadas (ocultas) las páginas visitadas (Activity): las pruebas E2E usan selectores exactos.
+- El mapa del panel usa `leaflet` directo, sin `react-leaflet` (una dependencia menos).
+- Las pruebas E2E corren con un solo worker porque comparten la base local.
+- Supabase local usa los puertos 56320–56329 para no chocar con otros proyectos en el mismo equipo.
+
+## 11. Riesgos técnicos
 | Riesgo | Mitigación |
 |--------|-----------|
 | Fotos pesadas desde celular agotan storage | Compresión obligatoria en el navegador; ~250 KB por foto ⇒ 200 casas × 30 fotos ≈ 1,5 GB |
