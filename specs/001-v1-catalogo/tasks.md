@@ -96,7 +96,7 @@ Leyenda de estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [~] | T-080 | Conseguir o tomar fotos de ejemplo con licencia libre o propias para 8–10 propiedades | CA-17.3 | Registro de origen/licencia de cada foto · Hay imágenes de relleno; faltan fotos reales con licencia en supabase/demo/fotos/ |
+| [x] | T-080 | Conseguir o tomar fotos de ejemplo con licencia libre o propias para 8–10 propiedades | CA-17.3 | Registro de origen/licencia de cada foto · 24 fotos CC0 de Wikimedia Commons/Unsplash, registro en supabase/demo/fotos/LICENCIAS.md |
 | [x] | T-081 | `supabase/demo/demo.sql` con propiedades ficticias (Curicó, Molina, Teno, Romeral; arriendo y venta; varios estados) | CA-17.1 | Catálogo demo completo · En supabase/demo/demo.json (no .sql): la carga necesita subir fotos |
 | [x] | T-082 | Script `demo:restaurar` y usuario admin demo | CA-17.4 | Ejecutarlo dos veces deja el mismo resultado |
 | [x] | T-083 | Aviso "Sitio de demostración" cuando `es_demo` | CA-17.2 | E2E |

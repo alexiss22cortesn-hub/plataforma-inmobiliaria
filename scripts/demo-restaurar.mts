@@ -117,6 +117,54 @@ function fotosReales(n: number, clave: string): string[] {
     .map((f) => join(dir, f));
 }
 
+/** Fotos de ejemplo por tipo (supabase/demo/fotos/{carpeta}/*.jpg, CC0: ver LICENCIAS.md). */
+function delTipo(carpeta: string): string[] {
+  const dir = join(CARPETA_FOTOS, carpeta);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+    .sort()
+    .map((f) => join(dir, f));
+}
+
+/** Carpeta de ejemplos para un ambiente: el acceso de un departamento muestra el edificio. */
+const CARPETA_POR_TIPO: Record<string, string> = {
+  living: "living",
+  comedor: "comedor",
+  cocina: "cocina",
+  dormitorio: "dormitorio",
+  bano: "bano",
+  patio: "patio",
+};
+
+/**
+ * Fotos de un ambiente: primero las propias de la propiedad n; si no hay, las de ejemplo del tipo, rotando
+ * según la propiedad y el número del ambiente (Dormitorio 2 ≠ Dormitorio 1); si tampoco hay, una de relleno.
+ */
+function fotosDe(
+  n: number,
+  tipoPropiedad: string,
+  a: { tipo: string; nombre: string; orden: number },
+  clave: string,
+) {
+  const propias = fotosReales(n, clave);
+  if (propias.length) return propias;
+  const carpeta =
+    a.tipo === "acceso"
+      ? tipoPropiedad === "departamento"
+        ? "edificio"
+        : "fachada"
+      : CARPETA_POR_TIPO[a.tipo];
+  const pool = carpeta ? delTipo(carpeta) : [];
+  if (!pool.length) return [relleno(a.tipo, a.nombre, a.orden % 5)];
+  const numero = Number(/\d+$/.exec(a.nombre)?.[0] ?? 1);
+  const i = (n + numero - 1) % pool.length;
+  // el living lleva dos fotos para que la galería se vea más completa
+  return a.tipo === "living" && pool.length > 1
+    ? [pool[i], pool[(i + 1) % pool.length]]
+    : [pool[i]];
+}
+
 async function subir(origen: Buffer | string, carpeta: string) {
   const id = randomUUID();
   const [grande, mini] = await Promise.all([
@@ -178,8 +226,7 @@ async function cargarPropiedades() {
         .replace(/[̀-ͯ]/g, "")
         .toLowerCase()
         .replace(/\s+/g, "-");
-      const reales = fotosReales(n, clave);
-      const origenes = reales.length ? reales : [relleno(a.tipo, a.nombre, a.orden % 5)];
+      const origenes = fotosDe(n, p.tipo, a, clave);
       for (const [i, origen] of origenes.entries()) {
         const s = await subir(origen, carpeta);
         const medio = ok(
@@ -196,7 +243,7 @@ async function cargarPropiedades() {
             .single(),
           "medio",
         ) as { id: string };
-        if (!portada && (a.tipo === "acceso" || a.tipo === "living")) portada = medio.id;
+        if (!portada && a.tipo === "acceso") portada = medio.id;
       }
     }
     ok(
@@ -207,11 +254,46 @@ async function cargarPropiedades() {
       "publicar",
     );
     console.log(`  #${creada.codigo} ${p.titulo}`);
+    codigos.push({ id: creada.id, titulo: p.titulo });
   }
+}
+
+const codigos: { id: string; titulo: string }[] = [];
+
+/** Consultas ficticias para que el panel se vea en uso (CA-17.3: nombres y contactos inventados). */
+async function cargarConsultas() {
+  const ahora = Date.now();
+  const filas = (DEMO.consultas ?? []).map(
+    (c: {
+      propiedad: number;
+      nombre: string;
+      telefono?: string;
+      email?: string;
+      mensaje?: string;
+      horas: number;
+      atendida?: boolean;
+    }) => {
+      const creado = new Date(ahora - c.horas * 3_600_000).toISOString();
+      return {
+        inmobiliaria_id: inmId,
+        propiedad_id: codigos[c.propiedad - 1].id,
+        nombre: c.nombre,
+        telefono: c.telefono ?? null,
+        email: c.email ?? null,
+        mensaje: c.mensaje ?? null,
+        consentimiento: true,
+        creado_en: creado,
+        atendida: Boolean(c.atendida),
+        atendida_en: c.atendida ? new Date(ahora - (c.horas - 2) * 3_600_000).toISOString() : null,
+      };
+    },
+  );
+  if (filas.length) ok(await db.from("consultas").insert(filas), "consultas");
 }
 
 console.log(`Restaurando demo en ${url} (dominio ${dominio})…`);
 await asegurarInmobiliariaYAdmin();
 await borrarTodo();
 await cargarPropiedades();
+await cargarConsultas();
 console.log(`Listo. Admin demo: ${DEMO.admin.email}`);

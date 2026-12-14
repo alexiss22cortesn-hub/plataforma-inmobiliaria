@@ -144,5 +144,5 @@ de atendidas (pg_cron diario, 07:15 UTC). Las no atendidas se conservan hasta qu
 | 6 | Versiones muy nuevas (Next 16, ESLint 10, Vitest 5) | Cambios que rompen | Actualizar solo con el CI en verde |
 | 7 | LCP del catálogo 3,0–3,1 s en Lighthouse (4G lento simulado); rendimiento 0,93 | RNF-01 pide LCP < 2,5 s en 4G | Medir en un celular real con 4G tras el despliegue; si no cumple, precargar la primera portada |
 | 8 | Con el streaming de Next, una ficha inexistente responde 200 (con `noindex`) y un slug viejo redirige con meta refresh 0 (308 en los datos de la página) | Menor para SEO | Aceptado; Google trata el meta refresh 0 como redirección permanente |
-| 9 | Fotos de la demo: hoy son imágenes de relleno generadas | La demo no impresiona | T-080: tomar o conseguir fotos con licencia y dejarlas en `supabase/demo/fotos/{n}/` |
+| 9 | Fotos de la demo: 24 fotos CC0 genéricas (no son de Curicó) que se repiten entre propiedades | La demo puede verse genérica | Reemplazar por fotos propias de casas de la zona en `supabase/demo/fotos/{n}/` cuando se tengan |
 | 10 | Consultas no atendidas no tienen plazo de borrado | Datos guardados sin límite si nadie las atiende | Decidir si también se borran (p. ej. a los 24 meses) |
