@@ -33,5 +33,11 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|.*\\.[a-z0-9]+$).*)"],
+  // Archivos con extensión no pasan por el proxy, salvo los que dependen de la inmobiliaria del dominio
+  matcher: [
+    "/((?!_next/static|_next/image|.*\\.[a-z0-9]+$).*)",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/manifest.webmanifest",
+  ],
 };

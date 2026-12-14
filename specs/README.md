@@ -14,6 +14,7 @@ specs/
 ├── constitution.md          ← principios que ninguna especificación puede romper
 ├── 00-producto/
 │   ├── vision.md            ← contexto, dimensiones, roles, hoja de ruta, glosario
+│   ├── operacion.md         ← entornos, variables, secretos, credenciales, privacidad, checklist de producción
 │   └── decisiones/          ← ADR: una decisión de arquitectura por archivo
 ├── 001-v1-catalogo/         ← v1: catálogo público, ficha, recorrido y panel
 │   ├── spec.md              ← QUÉ y POR QUÉ (sin tecnología)
@@ -49,6 +50,6 @@ Reglas:
 
 | Funcionalidad | Fase | Estado |
 |---------------|------|--------|
-| 001 v1 catálogo y panel | 5 Implementar | Fases 1 a 3 hechas (T-035 se verifica con el sitio público); próxima: fase 4, fotos y recorrido |
+| 001 v1 catálogo y panel | 5 Implementar | Fases 1 a 7 y código de la fase 8 hechos. Pendiente: verificaciones manuales (T-044, T-045, T-056, T-062, T-072), fotos reales de la demo (T-080), despliegue (T-084) y verificación final (T-085) |
 | 002 v1.5 disponibilidad | — | Solo descrita en `vision.md` |
 | 003 v2 portal | — | Solo descrita en `vision.md` |

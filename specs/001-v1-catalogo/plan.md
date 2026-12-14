@@ -191,7 +191,33 @@ Sin librería de componentes pesada; el panel usa componentes propios con Tailwi
 - Next 16 mantiene montadas (ocultas) las páginas visitadas (Activity): las pruebas E2E usan selectores exactos.
 - El mapa del panel usa `leaflet` directo, sin `react-leaflet` (una dependencia menos).
 - Las pruebas E2E corren con un solo worker porque comparten la base local.
+- Fotos (fase 4): WebP con respaldo JPEG (Safari no codifica WebP en canvas); compresión sin Web Worker, porque la librería
+  lo descargaría de un CDN. Panorámicas a 4096 px (límite de textura WebGL), sin miniatura; una por ambiente.
+- El plano se guarda solo en `propiedades.plano_path` (el tipo de medio `plano` queda sin uso).
+- Ordenar ambientes y fotos es con botones ↑ ↓ (accesibles con teclado y fáciles en el celular) en vez de arrastrar.
+- La primera foto subida queda de portada si no hay otra.
+- El visor del recorrido usa `<dialog>` y desplazamiento con `scroll-snap` (deslizar nativo, sin librería).
 - Supabase local usa los puertos 56320–56329 para no chocar con otros proyectos en el mismo equipo.
+- Fases 5 a 8 (2026-12-13):
+  - Lecturas públicas con `"use cache"` + `cacheTag` y `cacheLife("hours")` (revalidación horaria de ADR-004). La inmobiliaria
+    sale del header del proxy, que es dato de la petición: cada página pública lo lee detrás de `<Suspense>`.
+  - Con ese streaming, una ficha inexistente responde 200 con `noindex` y el mensaje de CA-03.5, y el slug viejo redirige con
+    meta refresh 0 (Next agrega el 308 en los datos de la página). Los bots de vista previa (WhatsApp, Facebook) reciben los
+    metadatos en el `<head>` (lista `htmlLimitedBots` de Next).
+  - El conteo de resultados antes de aplicar filtros (CA-02.4) es un route handler `/api/catalogo/conteo`; el toque a WhatsApp
+    se cuenta en `/api/contacto` con `sendBeacon`.
+  - Antispam: el tiempo mínimo se mide desde que el formulario se monta en el navegador; sin JavaScript la consulta no se envía
+    (se ofrece WhatsApp).
+  - Aviso por correo sin `service_role`: la función `aviso_consulta(id)` entrega el correo de la inmobiliaria solo para una consulta
+    recién creada (10 min), y solo quien la creó conoce su id. Se envía con `after()` por la API HTTP de Resend.
+  - Fotos sin ambiente asignado aparecen al final del recorrido como "Otras fotos".
+  - Para CA-03.5 la función `perfil_propiedad(codigo, inmobiliaria)` entrega solo comuna, tipo y operación de una propiedad oculta.
+  - PWA sin `@serwist/next` (no es compatible con Turbopack): `public/sw.js` escrito a mano, solo cachea `/offline` y
+    `/_next/static`. Íconos generados por inmobiliaria en `/icono/[tam]` (logo o iniciales).
+  - El valor UF "del día" es el de la fecha de Chile, no la de UTC de la base (migración 10).
+  - Demo: `supabase/demo/demo.json` + `scripts/demo-restaurar.mts` (Node 24 ejecuta TypeScript). Si no hay fotos en
+    `supabase/demo/fotos/{n}/{ambiente}-*.jpg`, genera imágenes de relleno con `sharp`.
+  - Lighthouse CI se identifica como rastreador (`Chrome-Lighthouse`), como los bots que leen metadatos; el LCP queda como aviso.
 
 ## 11. Riesgos técnicos
 | Riesgo | Mitigación |

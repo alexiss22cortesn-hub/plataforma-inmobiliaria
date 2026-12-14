@@ -1,7 +1,7 @@
 -- Pruebas 3, 4, 5, 6 y 8 de data-model.md, más publicación (CA-11.3) y ubicación aproximada (RF-021).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(17);
+select plan(23);
 
 insert into auth.users (id, email) values ('00000000-0000-4000-a000-00000000000a', 'prueba-a@ejemplo.cl');
 insert into inmobiliarias (id, nombre, slug, whatsapp, dias_visible_cerrada) values
@@ -77,6 +77,26 @@ reset role;
 select is((select count(*) from consultas where propiedad_id = '20000000-0000-4000-a000-0000000000a2')::int, 5,
   'las consultas quedan asociadas a la propiedad');
 
+-- ===== CA-11.7: publicada no queda con menos de 3 fotos; despublicada sí se puede =====
+select throws_like($$delete from medios where id = (select id from medios where propiedad_id = '20000000-0000-4000-a000-0000000000a2' limit 1)$$,
+  '%al menos 3 fotos%', 'no se borra una foto si la publicada quedaría con menos de 3');
+update propiedades set publicada = false where id = '20000000-0000-4000-a000-0000000000a2';
+select lives_ok($$delete from medios where id = (select id from medios where propiedad_id = '20000000-0000-4000-a000-0000000000a2' limit 1)$$,
+  'despublicada, la foto se puede borrar');
+insert into medios (inmobiliaria_id, propiedad_id, path)
+values ('10000000-0000-4000-a000-00000000000a', '20000000-0000-4000-a000-0000000000a2', 'f9.webp');
+update propiedades set publicada = true where id = '20000000-0000-4000-a000-0000000000a2';
+
+-- ===== CA-14.6: retención de consultas atendidas (12 meses) =====
+update consultas set atendida = true, atendida_en = now() - interval '13 months'
+where id = (select id from consultas where propiedad_id = '20000000-0000-4000-a000-0000000000a2' limit 1);
+update consultas set atendida = true, atendida_en = now() - interval '11 months'
+where id = (select id from consultas where propiedad_id = '20000000-0000-4000-a000-0000000000a2' and not atendida limit 1);
+select is(purgar_consultas_vencidas(), 1, 'borra solo la consulta atendida hace más de 12 meses');
+select is((select count(*) from consultas where propiedad_id = '20000000-0000-4000-a000-0000000000a2')::int, 4,
+  'las demás consultas se conservan');
+select is((select count(*) from cron.job where jobname = 'purgar-consultas-vencidas')::int, 1, 'la purga diaria está programada');
+
 -- ===== Prueba 8: v_catalogo convierte y usa el último valor UF conocido =====
 delete from valores_uf;
 insert into valores_uf (fecha, valor) values (current_date - 3, 39000), (current_date - 1, 40000);
@@ -85,6 +105,8 @@ select results_eq(
   $$select codigo, precio_clp, precio_uf, fecha_uf from v_catalogo where codigo in (900001, 900002) order by codigo$$,
   $$values (900001, 400000::numeric, 10.00::numeric, current_date - 1), (900002, 120000::numeric, 3.00::numeric, current_date - 1)$$,
   'UF→pesos y pesos→UF con el último valor UF conocido');
+insert into valores_uf values ((now() at time zone 'America/Santiago')::date + 1, 99999);
+select isnt((select valor from uf_vigente()), 99999::numeric, 'no usa el valor UF de mañana (fecha de Chile, no UTC)');
 
 -- ===== RF-021: punto aproximado entre 100 y 300 m del exacto y estable al reeditar =====
 select * into temporary nueva from guardar_propiedad(

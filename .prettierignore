@@ -2,3 +2,5 @@ specs/
 supabase/
 src/lib/supabase/tipos.ts
 package-lock.json
+CLAUDE.md
+AGENTS.md

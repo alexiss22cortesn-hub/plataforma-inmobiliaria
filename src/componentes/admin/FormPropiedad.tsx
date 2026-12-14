@@ -211,6 +211,13 @@ export function FormPropiedad({
           </div>
         </Grupo>
         <Grupo titulo="Descripción">
+          <div className="sm:col-span-2">
+            <Campo
+              name="video_url"
+              label="Video del recorrido (link de YouTube, puede ser no listado)"
+              type="url"
+            />
+          </div>
           <label className="flex flex-col gap-1 text-sm sm:col-span-2">
             Descripción
             <textarea name="descripcion" defaultValue={v("descripcion")} rows={5} className={css} />

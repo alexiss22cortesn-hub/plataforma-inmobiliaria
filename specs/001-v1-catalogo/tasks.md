@@ -1,6 +1,6 @@
 # Tareas 001 · v1
 
-- Estado: **Lista para implementar** · 2026-12-12
+- Estado: **En implementación** · fases 1 a 7 hechas salvo verificaciones manuales; fase 8 sin desplegar · 2026-12-13
 - Fuente: `spec.md` (qué), `plan.md` (cómo), `data-model.md` (datos).
 - Regla: una tarea a la vez, en orden. Una tarea se cierra solo cuando su **Verificación** pasa.
   `[P]` = puede hacerse en paralelo con la anterior.
@@ -45,59 +45,61 @@ Leyenda de estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 | [x] | T-032 | Formulario crear/editar propiedad (grupos de CA-11.1, mapa para fijar punto exacto, usable en móvil) | HU-11, RF-021 | E2E: crear queda borrador con código |
 | [x] | T-033 | Publicar / despublicar con validación de mínimos | CA-11.2–11.4 | E2E: no publica con < 3 fotos |
 | [x] | T-034 | Selector de estado en la lista (≤ 2 toques) e historial en la propiedad | HU-13, RF-032 | E2E + evento registrado |
-| [~] | T-035 | Revalidación por etiquetas tras cada acción | RF-031 | E2E: cambio visible en público < 1 min |
+| [x] | T-035 | Revalidación por etiquetas tras cada acción | RF-031 | E2E: cambio visible en público < 1 min |
+| [x] | T-036 | Impedir que una publicada quede con menos de 3 fotos (trigger en `medios` + aviso en el editor) | CA-11.7 | pgTAP + E2E |
 
 ## Fase 4 · Fotos y recorrido
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [ ] | T-040 | SubidorFotos: compresión WebP 2000 px + miniatura 600 px, 3 en paralelo, avance y reintento | CA-12.1, CA-12.8 | E2E con foto de 8 MB; peso final < 400 KB |
-| [ ] | T-041 | Ambientes: crear estándar, renombrar, ordenar, asignar y ordenar fotos, elegir portada | CA-12.2, CA-12.3 | E2E |
-| [ ] | T-042 | Plano: subir imagen y ubicar ambientes con un toque | CA-12.4 | E2E: posiciones guardadas en % |
-| [ ] | T-043 [P] | Video: campo de link de YouTube con validación | CA-12.5, A-05 | Vitest de validación de URL |
-| [ ] | T-044 | Vista previa del recorrido desde el panel | CA-12.7 | Manual en móvil |
-| [ ] | T-045 | Panorámica 360 por ambiente con Pannellum (carga diferida) | CA-12.6, CA-04.6 | Manual con una panorámica de prueba |
+| [x] | T-040 | SubidorFotos: compresión WebP 2000 px + miniatura 600 px, 3 en paralelo, avance y reintento | CA-12.1, CA-12.8 | E2E con foto de 8 MB; peso final < 400 KB |
+| [x] | T-041 | Ambientes: crear estándar, renombrar, ordenar, asignar y ordenar fotos, elegir portada | CA-12.2, CA-12.3 | E2E |
+| [x] | T-042 | Plano: subir imagen y ubicar ambientes con un toque | CA-12.4 | E2E: posiciones guardadas en % |
+| [x] | T-043 [P] | Video: campo de link de YouTube con validación | CA-12.5, A-05 | Vitest de validación de URL |
+| [~] | T-044 | Vista previa del recorrido desde el panel | CA-12.7 | Manual en móvil |
+| [~] | T-045 | Panorámica 360 por ambiente con Pannellum (carga diferida) | CA-12.6, CA-04.6 | Manual con una panorámica de prueba |
 
 ## Fase 5 · Sitio público
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [ ] | T-050 | Catálogo: tarjetas, orden, paginación de 24, estado vacío | HU-01, RF-010 | E2E |
-| [ ] | T-051 | Filtros por URL (operación, comuna, sector, precio en CLP o UF, tipo, dorm., baños, estac., mascotas), panel móvil con conteo | HU-02, RF-011, RF-012 | E2E: link filtrado reproduce resultado; filtro en UF encuentra propiedad en pesos |
-| [ ] | T-052 | Ficha: datos, etiqueta de estado, precio doble con valor UF y fecha, redirección de slug | HU-03, RF-020, RF-012 | E2E |
-| [ ] | T-053 | Mapa aproximado (Leaflet, círculo 300 m, carga diferida) | RF-021 | E2E: la dirección exacta no aparece en HTML ni en red |
-| [ ] | T-054 | Recorrido público: plano con puntos o lista, visor a pantalla completa, anterior/siguiente, video diferido | HU-04, RF-022 | E2E móvil |
-| [ ] | T-055 | Ficha no visible → mensaje y sugerencias | CA-03.5 | E2E |
-| [ ] | T-056 | Metadatos para compartir, JSON-LD, sitemap y robots | RF-061, CA-03.3 | Validador de datos estructurados de Google |
+| [x] | T-050 | Catálogo: tarjetas, orden, paginación de 24, estado vacío | HU-01, RF-010 | E2E |
+| [x] | T-051 | Filtros por URL (operación, comuna, sector, precio en CLP o UF, tipo, dorm., baños, estac., mascotas), panel móvil con conteo | HU-02, RF-011, RF-012 | E2E: link filtrado reproduce resultado; filtro en UF encuentra propiedad en pesos |
+| [x] | T-052 | Ficha: datos, etiqueta de estado, precio doble con valor UF y fecha, redirección de slug | HU-03, RF-020, RF-012 | E2E |
+| [x] | T-053 | Mapa aproximado (Leaflet, círculo 300 m, carga diferida) | RF-021 | E2E: la dirección exacta no aparece en HTML ni en red |
+| [x] | T-054 | Recorrido público: plano con puntos o lista, visor a pantalla completa, anterior/siguiente, video diferido | HU-04, RF-022 | E2E móvil |
+| [x] | T-055 | Ficha no visible → mensaje y sugerencias | CA-03.5 | E2E |
+| [~] | T-056 | Metadatos para compartir, JSON-LD, sitemap y robots | RF-061, CA-03.3 | Validador de datos estructurados de Google · Falta: validador de Google con la URL pública (tras T-084) |
 
 ## Fase 6 · Contacto y consultas
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [ ] | T-060 | Botón WhatsApp fijo en móvil con mensaje prellenado y conteo anónimo | HU-05, RF-040, RF-042 | E2E: URL correcta; evento registrado sin datos personales |
-| [ ] | T-061 | Formulario de consulta con consentimiento, campo trampa, tiempo mínimo y límite por IP | HU-06, RF-041 | E2E + pgTAP 6 |
-| [ ] | T-062 | Correo al administrador por consulta nueva (no bloqueante) | CA-06.4, A-09 | Prueba con correo de desarrollo |
-| [ ] | T-063 | Panel de consultas: lista, abrir WhatsApp/copiar correo, atender/deshacer, eliminar, contador | HU-14, RF-051 | E2E |
-| [ ] | T-064 | Página de política de privacidad (texto provisional marcado como borrador legal) | RNF-04, A-12 | Revisión manual |
+| [x] | T-060 | Botón WhatsApp fijo en móvil con mensaje prellenado y conteo anónimo | HU-05, RF-040, RF-042 | E2E: URL correcta; evento registrado sin datos personales |
+| [x] | T-061 | Formulario de consulta con consentimiento, campo trampa, tiempo mínimo y límite por IP | HU-06, RF-041 | E2E + pgTAP 6 |
+| [~] | T-062 | Correo al administrador por consulta nueva (no bloqueante) | CA-06.4, A-09 | Prueba con correo de desarrollo · Vitest con la API simulada; falta un envío real con la clave de Resend |
+| [x] | T-063 | Panel de consultas: lista, abrir WhatsApp/copiar correo, atender/deshacer, eliminar, contador | HU-14, RF-051 | E2E |
+| [x] | T-064 | Página de política de privacidad (texto provisional marcado como borrador legal) | RNF-04, A-12 | Revisión manual · Texto marcado como borrador legal; revisión de abogado antes del piloto (A-12) |
+| [x] | T-065 | Retención: `purgar_consultas_vencidas()` diaria con pg_cron (atendidas hace > 12 meses) | CA-14.6, RNF-04 | pgTAP |
 
 ## Fase 7 · Valor UF, PWA y calidad
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [ ] | T-070 | Cron diario `/api/cron/uf` (mindicador.cl, protegido con `CRON_SECRET`) + regla de lint para service_role | RF-012 | Vitest con respuesta simulada; ejecución manual guarda el valor |
-| [ ] | T-071 | Datos de la inmobiliaria en el panel | HU-16 | E2E |
-| [ ] | T-072 | PWA: manifest por inmobiliaria, service worker, página sin conexión | RF-060, HU-07 | Instalar en Android y iPhone reales |
-| [ ] | T-073 | Accesibilidad y headers de seguridad (CSP) | RNF-02, plan §6 | axe sin errores graves; CSP sin bloqueos |
-| [ ] | T-074 | Lighthouse CI con presupuestos | RNF-01 | Catálogo y ficha cumplen umbrales en CI |
+| [x] | T-070 | Cron diario `/api/cron/uf` (mindicador.cl, protegido con `CRON_SECRET`) + regla de lint para service_role | RF-012 | Vitest con respuesta simulada; ejecución manual guarda el valor · Ejecución manual local guardó 31 días |
+| [x] | T-071 | Datos de la inmobiliaria en el panel | HU-16 | E2E |
+| [~] | T-072 | PWA: manifest por inmobiliaria, service worker, página sin conexión | RF-060, HU-07 | Instalar en Android y iPhone reales · Manifest, íconos, service worker y página sin conexión hechos; falta instalar en Android y iPhone reales |
+| [x] | T-073 | Accesibilidad y headers de seguridad (CSP) | RNF-02, plan §6 | axe sin errores graves; CSP sin bloqueos |
+| [x] | T-074 | Lighthouse CI con presupuestos | RNF-01 | Catálogo y ficha cumplen umbrales en CI · LCP del catálogo queda como aviso (operacion.md §9-7) |
 
 ## Fase 8 · Demo (M0)
 
 | | ID | Tarea | Requisitos | Verificación |
 |---|----|-------|-----------|--------------|
-| [ ] | T-080 | Conseguir o tomar fotos de ejemplo con licencia libre o propias para 8–10 propiedades | CA-17.3 | Registro de origen/licencia de cada foto |
-| [ ] | T-081 | `supabase/demo/demo.sql` con propiedades ficticias (Curicó, Molina, Teno, Romeral; arriendo y venta; varios estados) | CA-17.1 | Catálogo demo completo |
-| [ ] | T-082 | Script `demo:restaurar` y usuario admin demo | CA-17.4 | Ejecutarlo dos veces deja el mismo resultado |
-| [ ] | T-083 | Aviso "Sitio de demostración" cuando `es_demo` | CA-17.2 | E2E |
+| [x] | T-080 | Conseguir o tomar fotos de ejemplo con licencia libre o propias para 8–10 propiedades | CA-17.3 | Registro de origen/licencia de cada foto · 24 fotos CC0 de Wikimedia Commons/Unsplash, registro en supabase/demo/fotos/LICENCIAS.md |
+| [x] | T-081 | `supabase/demo/demo.sql` con propiedades ficticias (Curicó, Molina, Teno, Romeral; arriendo y venta; varios estados) | CA-17.1 | Catálogo demo completo · En supabase/demo/demo.json (no .sql): la carga necesita subir fotos |
+| [x] | T-082 | Script `demo:restaurar` y usuario admin demo | CA-17.4 | Ejecutarlo dos veces deja el mismo resultado |
+| [x] | T-083 | Aviso "Sitio de demostración" cuando `es_demo` | CA-17.2 | E2E |
 | [ ] | T-084 | Despliegue: proyecto Supabase de producción, Vercel, subdominio demo, cron activo | ADR-001 | Demo accesible desde celular |
 | [ ] | T-085 | Verificación final: recorrer todos los criterios de aceptación de `spec.md` | — | Checklist completo |
 

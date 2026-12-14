@@ -3,6 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: process.env.NEXT_PUBLIC_NOMBRE_PLATAFORMA ?? "Plataforma inmobiliaria",
+  icons: { icon: "/icono/192", apple: "/icono/192" },
+  appleWebApp: { capable: true, statusBarStyle: "default" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

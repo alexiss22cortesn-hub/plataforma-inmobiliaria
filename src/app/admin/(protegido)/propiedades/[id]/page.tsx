@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requerirAdmin } from "@/datos/sesion";
 import { listarUbicaciones, obtenerPropiedad } from "@/datos/panel";
@@ -32,6 +33,14 @@ export default async function EditarPropiedad({
       <h1 className="text-xl font-semibold">
         <span className="text-slate-500">#{p.codigo}</span> {p.titulo}
       </h1>
+      <nav className="flex gap-4 text-sm">
+        <Link href={`/admin/propiedades/${p.id}/recorrido`} className="underline">
+          Fotos y recorrido
+        </Link>
+        <Link href={`/admin/propiedades/${p.id}/vista-previa`} className="underline">
+          Vista previa
+        </Link>
+      </nav>
       {guardada && (
         <p role="status" className="rounded bg-green-50 p-2 text-green-800">
           Cambios guardados.
