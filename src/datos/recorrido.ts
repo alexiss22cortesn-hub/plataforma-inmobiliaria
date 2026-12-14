@@ -38,9 +38,32 @@ export type Recorrido = {
   }[];
 };
 
+type Medio = DatosRecorridoPanel["medios"][number];
+
+const aFoto = (m: Medio) => ({
+  url: urlMedio(m.path)!,
+  miniatura: urlMedio(m.path_miniatura ?? m.path)!,
+  ancho: m.ancho,
+  alto: m.alto,
+});
+
 export function aRecorrido(
   d: Pick<DatosRecorridoPanel, "plano_path" | "video_url" | "ambientes" | "medios">,
 ): Recorrido {
+  // Fotos sin ambiente asignado: se muestran al final como "Otras fotos" para no perderlas.
+  const sueltas = d.medios.filter((m) => m.tipo === "foto" && !m.ambiente_id).map(aFoto);
+  const otras: Recorrido["ambientes"] = sueltas.length
+    ? [
+        {
+          id: "otras-fotos",
+          nombre: "Otras fotos",
+          tipo: "otro",
+          pos: null,
+          fotos: sueltas,
+          panoramica: null,
+        },
+      ]
+    : [];
   return {
     plano: urlMedio(d.plano_path),
     video: d.video_url,
@@ -54,17 +77,11 @@ export function aRecorrido(
           tipo: a.tipo,
           pos:
             a.pos_x != null && a.pos_y != null ? { x: Number(a.pos_x), y: Number(a.pos_y) } : null,
-          fotos: propios
-            .filter((m) => m.tipo === "foto")
-            .map((m) => ({
-              url: urlMedio(m.path)!,
-              miniatura: urlMedio(m.path_miniatura ?? m.path)!,
-              ancho: m.ancho,
-              alto: m.alto,
-            })),
+          fotos: propios.filter((m) => m.tipo === "foto").map(aFoto),
           panoramica: pano ? urlMedio(pano.path) : null,
         };
       })
-      .filter((a) => a.fotos.length > 0 || a.panoramica),
+      .filter((a) => a.fotos.length > 0 || a.panoramica)
+      .concat(otras),
   };
 }

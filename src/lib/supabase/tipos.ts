@@ -455,7 +455,12 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "consumir_limite":
+            "aviso_consulta":
+{ Args: { "p_consulta": string }; Returns: {
+              "codigo": number,"email": string,"email_contacto": string,"inmobiliaria": string,"mensaje": string,"nombre": string,"telefono": string,"titulo": string
+            }[]
+                           },
+"consumir_limite":
 { Args: { "p_accion": string,"p_clave": string,"p_maximo": number }; Returns: undefined
                            },
 "es_miembro":
@@ -475,6 +480,11 @@ isOneToOne: false
 "historial_estado":
 { Args: { "p_id": string }; Returns: {
               "correo": string,"creado_en": string,"estado_anterior": Database["public"]['Enums']["estado_t"],"estado_nuevo": Database["public"]['Enums']["estado_t"],"id": number
+            }[]
+                           },
+"perfil_propiedad":
+{ Args: { "p_codigo": number,"p_inmobiliaria": string }; Returns: {
+              "comuna_id": number,"operacion": Database["public"]['Enums']["operacion_t"],"tipo": Database["public"]['Enums']["tipo_propiedad_t"]
             }[]
                            },
 "propiedad_visible":
@@ -528,6 +538,9 @@ isOneToOne: false
                            },
 "punto_aproximado":
 { Args: { "angulo": number,"lat": number,"lng": number,"metros": number }; Returns: Record<string, unknown>
+                           },
+"purgar_consultas_vencidas":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "registrar_consulta":
 { Args: { "consentimiento": boolean,"email": string,"ip_hash": string,"mensaje": string,"nombre": string,"propiedad_codigo": number,"telefono": string }; Returns: string

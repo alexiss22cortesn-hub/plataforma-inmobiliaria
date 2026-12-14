@@ -78,4 +78,11 @@ test("Fase 4: fotos de 8 MB comprimidas, ambientes, portada, plano, vista previa
   await page.goto(`/admin/propiedades/${id}`);
   await page.getByRole("button", { name: "Publicar" }).click();
   await expect(page.getByText("Publicada: visible en el sitio.")).toBeVisible();
+
+  // T-036 / CA-11.7: publicada con 3 fotos, no se puede borrar una
+  await page.goto(`/admin/propiedades/${id}/recorrido`);
+  page.once("dialog", (d) => d.accept());
+  await page.getByTestId("foto").first().getByRole("button", { name: "Eliminar" }).click();
+  await expect(page.locator("p[role=alert]")).toContainText("al menos 3 fotos");
+  await expect(page.getByTestId("foto")).toHaveCount(3);
 });

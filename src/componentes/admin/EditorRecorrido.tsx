@@ -47,7 +47,14 @@ const boton = "rounded border bg-white px-2 py-1 text-sm disabled:opacity-40";
 /** HU-12: fotos, ambientes, plano y panorámicas de una propiedad. */
 export function EditorRecorrido(p: Props) {
   const [pendiente, iniciar] = useTransition();
-  const correr = (f: () => Promise<unknown>) => iniciar(async () => void (await f()));
+  const [aviso, setAviso] = useState<string | null>(null);
+  const correr = (f: () => Promise<unknown>) =>
+    iniciar(async () => {
+      setAviso(null);
+      const r = await f();
+      if (r && typeof r === "object" && "error" in r && typeof r.error === "string")
+        setAviso(r.error);
+    });
   const fotos = p.medios.filter((m) => m.tipo === "foto");
   const grupos: { id: string | null; nombre: string }[] = [
     { id: null, nombre: "Sin ambiente" },
@@ -59,6 +66,11 @@ export function EditorRecorrido(p: Props) {
       <section className="flex flex-col gap-3 rounded border bg-white p-4">
         <h2 className="font-semibold">Fotos ({fotos.length})</h2>
         <SubidorFotos carpeta={p.carpeta} propiedadId={p.propiedadId} />
+        {aviso && (
+          <p role="alert" className="rounded bg-amber-50 p-2 text-sm text-amber-900">
+            {aviso}
+          </p>
+        )}
         {grupos.map((g) => {
           const propias = fotos.filter((f) => f.ambiente_id === g.id);
           if (!propias.length) return null;

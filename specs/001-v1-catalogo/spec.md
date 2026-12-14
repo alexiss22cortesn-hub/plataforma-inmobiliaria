@@ -114,6 +114,7 @@ Como cliente quiero dejar mis datos y una pregunta si no quiero usar WhatsApp.
 - CA-11.4 Se puede despublicar sin perder datos.
 - CA-11.5 Los cambios se ven en el catálogo público en menos de 1 minuto (RF-031).
 - CA-11.6 El formulario es usable desde el celular.
+- CA-11.7 Una propiedad publicada no puede quedar con menos de 3 fotos: se impide borrar la foto y se avisa por qué (hay que despublicarla o subir otra antes).
 
 **HU-12 · Subir fotos y armar el recorrido** (D)
 - CA-12.1 Subir varias fotos a la vez desde el celular o el computador; se ve el avance.
@@ -137,6 +138,7 @@ Como cliente quiero dejar mis datos y una pregunta si no quiero usar WhatsApp.
 - CA-14.3 Marcar como atendida (y deshacer). Se registra quién y cuándo.
 - CA-14.4 El panel muestra el número de consultas sin atender.
 - CA-14.5 Se puede eliminar una consulta (derecho de supresión del cliente).
+- CA-14.6 Las consultas atendidas se eliminan automáticamente 12 meses después de atendidas (plazo de conservación, RNF-04).
 
 **HU-15 · Ver la lista de propiedades** (D)
 - CA-15.1 Lista con portada, código, título corto, estado, publicada sí/no, consultas sin atender.
@@ -230,7 +232,7 @@ en pesos, ventas en UF). El sistema muestra **siempre las dos**:
 | RNF-01 | Rendimiento móvil: LCP < 2,5 s en 4G; Lighthouse móvil ≥ 85 rendimiento, ≥ 95 accesibilidad y SEO (constitución VII) |
 | RNF-02 | Accesibilidad WCAG 2.1 AA en las páginas públicas |
 | RNF-03 | Seguridad: permisos en la base (RLS), probados con dos inmobiliarias |
-| RNF-04 | Privacidad: consentimiento, mínimo de datos, supresión posible; dirección exacta nunca pública |
+| RNF-04 | Privacidad: consentimiento, mínimo de datos, supresión posible, plazo de conservación definido (CA-14.6); dirección exacta nunca pública |
 | RNF-05 | Navegadores: últimas 2 versiones de Chrome, Safari iOS, Samsung Internet, Firefox y Edge |
 | RNF-06 | Formato chileno: `$ 450.000`, `UF 18,5`, fechas `dd-mm-aaaa`, zona horaria America/Santiago |
 | RNF-07 | Disponibilidad: la de Vercel y Supabase; respaldo diario de la base |
@@ -243,6 +245,7 @@ en pesos, ventas en UF). El sistema muestra **siempre las dos**:
 - Foto que falla al subir → se informa cuál y se puede reintentar sin perder las demás.
 - Precio en UF y filtro en pesos (o al revés) → se compara convirtiendo con el valor UF del día (6.1).
 - Link a una ficha despublicada o eliminada → CA-03.5.
+- Borrar fotos de una propiedad publicada hasta quedar con menos de 3 → se impide (CA-11.7).
 - Una propiedad de venta no puede quedar "Arrendada" ni una de arriendo "Vendida".
 
 ## 9. Aclaraciones
@@ -270,3 +273,4 @@ se pueden revisar sin bloquear el avance.
 | 2026-12-12 | Borrador inicial a partir del documento de producto |
 | 2026-12-12 | Aclaraciones resueltas: sin piloto (se agrega HU-17 demo), arriendo y venta, Curicó y alrededores, precio en UF y pesos (6.1, RF-012) |
 | 2026-12-12 | 6.1: la regla decía "dos decimales si es menor a 100", lo que contradecía el ejemplo "≈ UF 11,4". Se corrige a "menor a 10" para que coincida con el ejemplo (confirmado por el usuario el 2026-12-13) |
+| 2026-12-13 | Se agregan CA-11.7 (publicada no queda con menos de 3 fotos: se impide el borrado) y CA-14.6 (consultas atendidas se eliminan a los 12 meses, Ley 21.719). Aprobado por el usuario |

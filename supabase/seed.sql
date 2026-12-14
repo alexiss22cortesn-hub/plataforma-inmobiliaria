@@ -1,9 +1,10 @@
 -- T-008 · Datos de desarrollo: 2 inmobiliarias (A y B), 2 admins, sectores, propiedades y valores UF.
 -- Solo para entorno local. Usuarios: admin-a@ejemplo.cl / admin-b@ejemplo.cl, clave "clave-dev-123".
 
-insert into inmobiliarias (id, nombre, slug, dominio, whatsapp, email_contacto) values
-  ('aaaaaaaa-0000-4000-8000-000000000001', 'Inmobiliaria A (dev)', 'inmobiliaria-a', 'a.localhost', '56900000001', 'contacto-a@ejemplo.cl'),
-  ('bbbbbbbb-0000-4000-8000-000000000002', 'Inmobiliaria B (dev)', 'inmobiliaria-b', 'b.localhost', '56900000002', 'contacto-b@ejemplo.cl');
+-- B es de demostración para probar el aviso de CA-17.2 (T-083)
+insert into inmobiliarias (id, nombre, slug, dominio, whatsapp, email_contacto, es_demo) values
+  ('aaaaaaaa-0000-4000-8000-000000000001', 'Inmobiliaria A (dev)', 'inmobiliaria-a', 'a.localhost', '56900000001', 'contacto-a@ejemplo.cl', false),
+  ('bbbbbbbb-0000-4000-8000-000000000002', 'Inmobiliaria B (dev)', 'inmobiliaria-b', 'b.localhost', '56900000002', 'contacto-b@ejemplo.cl', true);
 
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
   raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
@@ -25,8 +26,10 @@ insert into miembros (user_id, inmobiliaria_id) values
 insert into sectores (comuna_id, nombre) values
   (7301, 'Centro'), (7301, 'Sector Norte'), (7301, 'Sector Oriente'), (7304, 'Centro'), (7308, 'Centro');
 
-insert into valores_uf (fecha, valor) values
-  (current_date - 2, 39480.55), (current_date - 1, 39490.10), (current_date, 39500.12);
+-- fechas de Chile (la base corre en UTC)
+insert into valores_uf (fecha, valor)
+select (now() at time zone 'America/Santiago')::date - d, v
+from (values (2, 39480.55), (1, 39490.10), (0, 39500.12)) as t(d, v);
 
 -- Propiedades: (inmobiliaria, operación, tipo, título, precio, moneda, dorm, baños, comuna, estado, publicada)
 do $$

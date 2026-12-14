@@ -89,18 +89,21 @@ type Supa = Awaited<ReturnType<typeof requerirAdmin>>["supabase"];
 type Fila = { id: string; path: string; path_miniatura: string | null };
 
 /** Borra filas de medios y sus archivos del storage. */
-async function borrarMedios(supabase: Supa, filas: Fila[] | null) {
-  if (!filas?.length) return;
-  await supabase
+async function borrarMedios(supabase: Supa, filas: Fila[] | null): Promise<string | null> {
+  if (!filas?.length) return null;
+  const { error } = await supabase
     .from("medios")
     .delete()
     .in(
       "id",
       filas.map((f) => f.id),
     );
+  // CA-11.7: la base impide dejar una propiedad publicada con menos de 3 fotos
+  if (error) return error.hint === "minimo_fotos" ? error.message : "No se pudo eliminar.";
   await supabase.storage
     .from("medios")
     .remove(filas.flatMap((f) => (f.path_miniatura ? [f.path, f.path_miniatura] : [f.path])));
+  return null;
 }
 
 const COLUMNAS = "id, path, path_miniatura";
@@ -112,8 +115,9 @@ export async function eliminarMedio(propiedadId: string, medioId: string) {
     .select(COLUMNAS)
     .eq("id", medioId)
     .eq("propiedad_id", propiedadId);
-  await borrarMedios(supabase, data);
+  const error = await borrarMedios(supabase, data);
   invalidar();
+  return { error };
 }
 
 /** CA-12.2: asignar una foto a un ambiente (o dejarla sin ambiente). Queda al final del ambiente. */

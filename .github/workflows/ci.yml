@@ -1,4 +1,4 @@
-# T-012 · CI: lint, typecheck, Vitest y pgTAP (constitución IX)
+# T-012 · CI: lint, typecheck, Vitest, pgTAP, E2E y Lighthouse (constitución IX)
 name: CI
 on:
   pull_request:
@@ -36,3 +36,8 @@ jobs:
           npx playwright install --with-deps chromium
           npm run build
           npx playwright test
+      - name: Lighthouse (T-074, RNF-01)
+        run: |
+          npx next start -p 3100 &
+          npx -y wait-on@8 http://localhost:3100/offline
+          npx -y @lhci/cli@0.15 autorun

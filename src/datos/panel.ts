@@ -53,3 +53,28 @@ export async function listarUbicaciones(supabase: Cliente) {
   ]);
   return { comunas: comunas ?? [], sectores: sectores ?? [] };
 }
+
+/** HU-14 / CA-14.1: consultas, las no atendidas primero, con su propiedad. */
+export async function listarConsultas(supabase: Cliente, inmobiliariaId: string) {
+  const { data, error } = await supabase
+    .from("consultas")
+    .select(
+      "id, nombre, telefono, email, mensaje, atendida, atendida_en, creado_en, propiedad:propiedades(id, codigo, titulo)",
+    )
+    .eq("inmobiliaria_id", inmobiliariaId)
+    .order("atendida")
+    .order("creado_en", { ascending: false })
+    .limit(500);
+  if (error) throw error;
+  return data;
+}
+
+/** CA-14.4: número de consultas sin atender. */
+export async function contarSinAtender(supabase: Cliente, inmobiliariaId: string) {
+  const { count } = await supabase
+    .from("consultas")
+    .select("id", { count: "exact", head: true })
+    .eq("inmobiliaria_id", inmobiliariaId)
+    .eq("atendida", false);
+  return count ?? 0;
+}

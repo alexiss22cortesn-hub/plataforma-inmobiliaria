@@ -19,6 +19,7 @@ supabase/.temp/
 # pruebas
 test-results/
 playwright-report/
+.lighthouseci/
 
 # sistema y editor
 .DS_Store

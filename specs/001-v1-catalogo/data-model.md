@@ -290,6 +290,11 @@ INSERT/UPDATE/DELETE si `es_miembro(((storage.foldername(name))[1])::uuid)`.
 - Permisos por columna: el admin solo edita las columnas de HU-16 en `inmobiliarias` y las de atención en `consultas`.
 - `guardar_propiedad` devuelve `table (id, codigo)` y rechaza editar propiedades de otra inmobiliaria aunque sean públicas (legibles por RLS).
 - `historial_estado(propiedad_id)` (migración 6): historial con el correo de quien hizo el cambio (CA-13.3), solo para miembros.
+- Migración 7 (2026-12-13): trigger `trg_minimo_fotos_publicada` en `medios` (CA-11.7; error con hint `minimo_fotos`) y
+  `purgar_consultas_vencidas()` programada a diario con pg_cron (CA-14.6). La purga corre dentro de la base: no requiere claves en la app.
+- Migraciones 8 a 10 (2026-12-13): `perfil_propiedad(codigo, inmobiliaria)` para sugerencias de CA-03.5 (solo comuna, tipo y
+  operación); `aviso_consulta(id)` para el correo de CA-06.4 (solo consultas de los últimos 10 minutos); `uf_vigente()` usa la
+  fecha de Chile.
 - `v_catalogo` usa `left join` con el valor UF (si aún no hay ninguno, el catálogo no queda vacío) y agrega `orden_estado` (CA-01.3).
 
 ## Pruebas obligatorias (pgTAP)
